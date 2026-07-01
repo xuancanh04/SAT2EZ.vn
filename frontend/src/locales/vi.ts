@@ -538,6 +538,17 @@ export const vi = {
     darkMode: 'Chế độ tối',
     save: 'Lưu thay đổi',
   },
+  demo: {
+    banner: 'Chế độ demo — dữ liệu chạy trên trình duyệt, không cần backend.',
+    resetData: 'Reset dữ liệu',
+    resetConfirm: 'Reset toàn bộ dữ liệu demo về mặc định?',
+    quickLoginTitle: 'Vào demo ngay',
+    quickLoginDesc: 'Không cần đăng ký — chọn vai trò để trải nghiệm đầy đủ tính năng.',
+    loginStudent: 'Demo học sinh',
+    loginAdmin: 'Demo admin',
+    loggingIn: 'Đang vào...',
+    demoCredentials: 'Hoặc đăng nhập: student@sat2ez.com / admin@sat2ez.com — mật khẩu Password123!',
+  },
   common: {
     loading: 'Đang tải...',
     save: 'Lưu',

@@ -1,5 +1,7 @@
+import { isDemoMode } from '@/lib/demoMode'
 import { apiClient } from '@/api/client'
 import type { PaginatedResponse, PaginationParams } from '@/types'
+import { mockQuizService } from '@/mocks/services/quizMock'
 import type { Difficulty } from '@/services/categoryService'
 
 export interface Quiz {
@@ -15,7 +17,7 @@ export interface Quiz {
   category: { id: string; name: string; slug: string }
 }
 
-export const quizService = {
+const realQuizService = {
   getAll: async (params?: PaginationParams & { isMockTest?: boolean; categoryId?: string; difficulty?: Difficulty }) => {
     const { data } = await apiClient.get<PaginatedResponse<Quiz>>('/quizzes', { params })
     return data
@@ -26,3 +28,5 @@ export const quizService = {
     return data
   },
 }
+
+export const quizService = isDemoMode() ? mockQuizService : realQuizService

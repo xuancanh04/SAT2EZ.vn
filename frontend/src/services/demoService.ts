@@ -1,14 +1,23 @@
+import { isDemoMode } from '@/lib/demoMode'
 import { apiClient } from '@/api/client'
 import type { PaginatedResponse, PaginationParams } from '@/types'
+import {
+  mockAnalyticsService,
+  mockAttemptService,
+  mockBookmarkService,
+  mockDashboardService,
+  mockLeaderboardService,
+  mockNotificationService,
+} from '@/mocks/services/studentMock'
 
-export const dashboardService = {
+const realDashboardService = {
   getStats: async () => {
     const { data } = await apiClient.get('/dashboard/stats')
     return data
   },
 }
 
-export const attemptService = {
+const realAttemptService = {
   start: async (quizSlug: string) => {
     const { data } = await apiClient.post('/attempts/start', { quizSlug })
     return data
@@ -53,7 +62,7 @@ export interface HistoryItem {
   totalQuestions: number
 }
 
-export const bookmarkService = {
+const realBookmarkService = {
   getAll: async () => {
     const { data } = await apiClient.get('/bookmarks')
     return data
@@ -64,7 +73,7 @@ export const bookmarkService = {
   },
 }
 
-export const notificationService = {
+const realNotificationService = {
   getAll: async () => {
     const { data } = await apiClient.get('/notifications')
     return data
@@ -83,16 +92,25 @@ export const notificationService = {
   },
 }
 
-export const analyticsService = {
+const realAnalyticsService = {
   getAnalytics: async () => {
     const { data } = await apiClient.get('/analytics')
     return data
   },
 }
 
-export const leaderboardService = {
+const realLeaderboardService = {
   getTop: async () => {
     const { data } = await apiClient.get('/leaderboard')
     return data
   },
 }
+
+const demo = isDemoMode()
+
+export const dashboardService = demo ? mockDashboardService : realDashboardService
+export const attemptService = demo ? mockAttemptService : realAttemptService
+export const bookmarkService = demo ? mockBookmarkService : realBookmarkService
+export const notificationService = demo ? mockNotificationService : realNotificationService
+export const analyticsService = demo ? mockAnalyticsService : realAnalyticsService
+export const leaderboardService = demo ? mockLeaderboardService : realLeaderboardService

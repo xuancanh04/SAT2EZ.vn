@@ -11,8 +11,8 @@ interface DesmosCalculatorProps {
   onOpenChange: (open: boolean) => void
 }
 
-const PANEL_WIDTH = 420
-const PANEL_HEIGHT = 520
+const PANEL_WIDTH = 480
+const PANEL_HEIGHT = 580
 
 export function DesmosCalculator({ open, onOpenChange }: DesmosCalculatorProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -110,8 +110,8 @@ export function DesmosCalculator({ open, onOpenChange }: DesmosCalculatorProps) 
       ref={panelRef}
       className={cn(
         'fixed z-40 flex flex-col overflow-hidden rounded-xl border bg-background shadow-2xl',
-        'max-md:inset-x-3 max-md:top-[max(0.75rem,env(safe-area-inset-top))] max-md:bottom-[max(0.75rem,env(safe-area-inset-bottom))]',
-        !position && 'md:right-6 md:bottom-6 md:h-[520px] md:w-[420px]',
+        'max-md:left-3 max-md:right-3 max-md:top-20 max-md:h-[min(68vh,580px)]',
+        !position && 'md:right-6 md:top-24 md:h-[580px] md:w-[480px]',
         isDragging && 'select-none',
         !open && 'pointer-events-none invisible',
       )}

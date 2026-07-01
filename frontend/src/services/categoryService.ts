@@ -1,5 +1,7 @@
+import { isDemoMode } from '@/lib/demoMode'
 import { apiClient } from '@/api/client'
 import type { PaginatedResponse, PaginationParams } from '@/types'
+import { mockCategoryService } from '@/mocks/services/categoryMock'
 
 export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD' | 'EXPERT'
 
@@ -35,7 +37,7 @@ export interface CategoryQuiz {
   isMockTest: boolean
 }
 
-export const categoryService = {
+const realCategoryService = {
   getAll: async (params?: PaginationParams & { difficulty?: Difficulty }) => {
     const { data } = await apiClient.get<PaginatedResponse<Category>>('/categories', { params })
     return data
@@ -51,3 +53,5 @@ export const categoryService = {
     return data
   },
 }
+
+export const categoryService = isDemoMode() ? mockCategoryService : realCategoryService

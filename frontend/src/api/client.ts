@@ -1,8 +1,11 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import type { ApiError } from '@/types'
 import { useAuthStore } from '@/store/authStore'
+import { isDemoMode } from '@/lib/demoMode'
+import { MockApiError } from '@/mocks/utils'
 
 const API_URL = import.meta.env.VITE_API_URL ?? '/api'
+const demoMode = isDemoMode()
 
 export const apiClient = axios.create({
   baseURL: API_URL,
@@ -26,6 +29,8 @@ apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 apiClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError<ApiError>) => {
+    if (demoMode) return Promise.reject(error)
+
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean }
     const isAuthRoute = originalRequest?.url?.includes('/auth/')
 
@@ -88,6 +93,9 @@ async function refreshAccessToken(): Promise<string> {
 }
 
 export function getApiErrorMessage(error: unknown): string {
+  if (error instanceof MockApiError) {
+    return error.message
+  }
   if (axios.isAxiosError<ApiError>(error)) {
     return error.response?.data?.message ?? error.message
   }

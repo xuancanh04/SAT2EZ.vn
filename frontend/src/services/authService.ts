@@ -1,5 +1,7 @@
+import { isDemoMode } from '@/lib/demoMode'
 import { apiClient } from '@/api/client'
 import type { AuthResponse } from '@/types'
+import { mockAuthService } from '@/mocks/services/authMock'
 
 export interface LoginPayload {
   email: string
@@ -22,7 +24,7 @@ export interface ResetPasswordPayload {
   password: string
 }
 
-export const authService = {
+const realAuthService = {
   login: async (payload: LoginPayload): Promise<AuthResponse> => {
     const { data } = await apiClient.post<AuthResponse>('/auth/login', payload)
     return data
@@ -57,3 +59,7 @@ export const authService = {
     window.location.href = `${apiUrl}/auth/google`
   },
 }
+
+export const authService = isDemoMode() ? mockAuthService : realAuthService
+
+export { mockAuthService }

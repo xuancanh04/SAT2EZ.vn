@@ -1,5 +1,7 @@
+import { isDemoMode } from '@/lib/demoMode'
 import { apiClient } from '@/api/client'
 import type { PaginatedResponse, PaginationParams } from '@/types'
+import { mockAdminService } from '@/mocks/services/adminMock'
 
 export interface AdminStats {
   totalUsers: number
@@ -143,7 +145,7 @@ export interface AdminSetting {
 
 export type AnswerInput = { content: string; isCorrect: boolean }
 
-export const adminService = {
+const realAdminService = {
   getStats: async (): Promise<AdminStats> => {
     const { data } = await apiClient.get<AdminStats>('/admin/stats')
     return data
@@ -338,3 +340,5 @@ export const adminService = {
     return data
   },
 }
+
+export const adminService = isDemoMode() ? mockAdminService : realAdminService
